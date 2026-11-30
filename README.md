@@ -1,6 +1,6 @@
 T-World-Module
 
-# AI Usage Token Assignemnt Platform
+# AI Usage Token Assignment Platform
 
 A mock MERN/TypeScript platform where users submit prompts, earn platform
 tokens for successful AI runs, convert those tokens to mock crypto assets
