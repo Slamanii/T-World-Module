@@ -1,6 +1,8 @@
 import { z } from "zod";
 import "dotenv/config"
 
+//Ensuring alignment for res and req sent to and from the client
+
 const schema = z.object({
     JWT_SECRET: z.string(),
     DATABASE_URL: z.string(),
