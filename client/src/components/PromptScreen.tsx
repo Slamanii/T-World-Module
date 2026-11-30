@@ -12,17 +12,6 @@ export function PromptScreen() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    function handleCreate() {
-        requireAuth(async () => {
-            setError(null);
-            try {
-                const item = await api.createPrompt(content);
-                setContentId(item._id);
-                setSummary(null);
-                setTokensAwarded(null);
-            } catch (err: any) { setError(err.message); }
-        });
-    }
 
     async function handleSummarize() {
         requireAuth(async () => {
