@@ -1,7 +1,7 @@
 import { UserModel, ContentItemModel, AiRunModel, TokenTransactionModel, WalletModel, ContractConversionModel } from './schema'
 
 
-
+//build tokens
 export function mintTokens(tokens_due: number): number {
 
     if(tokens_due <= 0) {
@@ -9,6 +9,7 @@ export function mintTokens(tokens_due: number): number {
     }
     return tokens_due
 }
+
 
 export async function getHistory(userId: string) {
     return await TokenTransactionModel.find({ userId }).sort({ createdAt: -1 });

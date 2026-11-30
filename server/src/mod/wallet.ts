@@ -51,7 +51,7 @@ export async function creditTokens(userId: string, tokens_due: number, source: "
 }
 
 
-//in order to process both these transactions we want to verify the signature in custody do we need to simulate a program with verifier to demonstate this?
+//in order to process both these transactions we want to verify the signature in custody, we need to simulated a programmatic verifier to demonstate this
 export async function convertTokens(userId: string, fromToken: string, toAsset: string, token_amount: number) {
 
     let user = await UserModel.findById(userId)
@@ -74,6 +74,7 @@ if (!wallet) throw new Error("Wallet not found");
 
     // Simulated SigVerify stage, same pattern as withdrawal: backend signs since custodial,
     // then runs it through the verifier before the conversion is allowed to proceed at all.
+    //failure halts wallet action
     const message = `convert:${userId}:${token_amount}:${toAsset}:${referenceId}`;
     const decryptedSecret = decryptPrivateKey(wallet.encryptedPrivateKey);
     const keypair = keypairFromSecret(decryptedSecret, wallet.secretFormat);
@@ -131,6 +132,7 @@ const NETWORK_MAP: Record<string, string> = {
     MOCK_ETH: "Ethereum",
 }
 
+//Similar to convert but for actual mock chain token withdrawals not system assigned tokens 
 export async function withdrawTokens(userId: string, conversionId: string) {
     const user = await UserModel.findById(userId);
     if(!user) throw new Error("Unauthorized")

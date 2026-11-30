@@ -2,6 +2,8 @@ import axios from "axios"
 
 const RESEND_API_URL = "https://api.resend.com/emails";
 
+//for sending reset and retreival emails for password changes, discontinued to prioritize simplistic design
+//necessary for any api that recahes real users
 export async function sendPasswordResetEmail(email: string, code: string) {
     const from = process.env.RESEND_FROM_EMAIL || "<your assigned address>"
 

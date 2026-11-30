@@ -1,6 +1,7 @@
 import { ZodSchema } from 'zod';
 import { Request, Response, NextFunction } from 'express';
 
+//Parser for validating request
 export function validateBody(schema: ZodSchema) {
     return (req: Request, res: Response, next: NextFunction) => {
         const result = schema.safeParse(req.body);

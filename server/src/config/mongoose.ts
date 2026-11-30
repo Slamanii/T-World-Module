@@ -1,6 +1,7 @@
 import mongoose from 'mongoose';
 import { config } from './config';
 
+//Datebase initializer, called by the server on restart
 export async function connectToMongoDB() {
   try {
     await mongoose.connect(config.DATABASE_URL);

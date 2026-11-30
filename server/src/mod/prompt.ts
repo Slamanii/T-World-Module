@@ -1,5 +1,5 @@
 //connect pluging service
-
+//This is well under what is expected, I simplified the object as a result of lack of familiarity with prompt architectures
 export const promptVersion = [ 
     "v1",
     "v2",

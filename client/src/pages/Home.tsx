@@ -1,3 +1,4 @@
+//boilerplate from the template gen
 const Home = () => {
   return <div>Home</div>;
 };

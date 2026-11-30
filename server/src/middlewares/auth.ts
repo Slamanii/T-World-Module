@@ -2,6 +2,7 @@ import { config } from "../config/config";
 import { Request, Response, NextFunction } from 'express'
 import { verifyAccessToken } from '../utils/jwt'
 
+//ensuring all api calls from the client hold, access tokens in its header
 export function requireAuth(req: Request, res: Response, next: NextFunction) {
     const authHeader = req.headers.authorization
 
@@ -25,6 +26,7 @@ export function requireAuth(req: Request, res: Response, next: NextFunction) {
     }
 }
 
+//validating request against the users assigned role
 export function requireRole(roles: string[]) {
     return (req: Request, res: Response, next: NextFunction) => {
         const userRole = req.user?.role as string | undefined;

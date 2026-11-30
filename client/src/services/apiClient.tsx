@@ -60,36 +60,54 @@ async function request<T>(path: string, options: RequestInit = {}, _retried = fa
 }
 
 export const api = {
+    
     signup: (email: string, password: string) =>
         request<AuthResponse>("/auth/signup", { method: "POST", body: JSON.stringify({ email, password }) })
             .then(r => { setTokens(r.accessToken, r.refreshToken); return r; }),
-    login: (email: string, password: string) =>
+    
+            login: (email: string, password: string) =>
         request<AuthResponse>("/auth/login", { method: "POST", body: JSON.stringify({ email, password }) })
             .then(r => { setTokens(r.accessToken, r.refreshToken); return r; }),
-    getMe: () => request<Pick<User, "_id" | "email" | "role" | "tokenBalance">>("/auth/me"),
-    logout: clearTokens,
-    isLoggedIn: () => !!getAccessToken(),
+    
+            getMe: () => request<Pick<User, "_id" | "email" | "role" | "tokenBalance">>("/auth/me"),
+    
+            logout: clearTokens,
+    
+            isLoggedIn: () => !!getAccessToken(),
 
-    createPrompt: (content: string) => request<ContentItem>("/content", { method: "POST", body: JSON.stringify({ content }) }),
-    summarize: (contentId: string, opts: { tone?: string; length?: string } = {}) =>
+    
+            createPrompt: (content: string) => request<ContentItem>("/content", { method: "POST", body: JSON.stringify({ content }) }),
+    
+            summarize: (contentId: string, opts: { tone?: string; length?: string } = {}) =>
         request<{ output: string; latencyMs: number; tokensAwarded: number; totalTokenBalance: number }>(
             `/content/${contentId}/ai/summarize`, { method: "POST", body: JSON.stringify(opts) }
         ),
 
-    getBalance: () => request<{ tokenBalance: string }>("/tokens/balance"),
-    getHistory: () => request<TokenTransaction[]>("/tokens/history"),
-    getWallet: () => request<Wallet>("/tokens/wallet"),
-    getRates: () => request<ExchangeRate[]>("/tokens/rates"),
-    convert: (fromToken: string, toAsset: string, amount: number) =>
+    
+        getBalance: () => request<{ tokenBalance: string }>("/tokens/balance"),
+    
+        getHistory: () => request<TokenTransaction[]>("/tokens/history"),
+    
+        getWallet: () => request<Wallet>("/tokens/wallet"),
+    
+        getRates: () => request<ExchangeRate[]>("/tokens/rates"),
+    
+        convert: (fromToken: string, toAsset: string, amount: number) =>
         request<ContractConversion>("/tokens/convert", { method: "POST", body: JSON.stringify({ fromToken, toAsset, amount }) }),
-    withdraw: (conversionId: string) =>
+    
+        withdraw: (conversionId: string) =>
         request<{ status: string; network: string; txHashMock: string }>("/tokens/withdraw", { method: "POST", body: JSON.stringify({ conversionId }) }),
-    adminCredit: (amount: number) =>
+    
+        adminCredit: (amount: number) =>
         request<{ transaction: TokenTransaction; txHashMock: string }>("/tokens/admin-credit", { method: "POST", body: JSON.stringify({ amount }) }),
-    uploadAvatar: (file: File) => {
-    const form = new FormData();
-    form.append("file", file);
-    return request<{ avatar: string }>("/users/avatar", { method: "POST", body: form });
+    
+        uploadAvatar: (file: File) => {
+    
+            const form = new FormData();
+    
+            form.append("file", file);
+    
+            return request<{ avatar: string }>("/users/avatar", { method: "POST", body: form });
 },
 
 };

@@ -7,12 +7,14 @@ import { UserModel, WalletModel } from './schema'
 
 export const defaultTokenBalance = 0
 
+//regularize admin email string
 export const adminEmails = (config.ADMIN_EMAILS || "")
     .split(",")
     .map(e => e.trim().toLowerCase())
     .filter(Boolean);
 console.log("ADMIN_EMAILS loaded as:", adminEmails);
 
+//Joined login & signup fn, with wallet generator bundled in on signup
 export async function loginOrSignup(email: string, password: string) {
     let user = await UserModel.findOne({ email });
 
@@ -64,6 +66,7 @@ export async function loginOrSignup(email: string, password: string) {
     };
 }
 
+//making sure request Stale request are rejected
 export async function refreshToken(token: string) {
     let payload: JwtPayload
     try {
@@ -89,7 +92,7 @@ export async function refreshToken(token: string) {
 }
 
 
-
+//Token generator
 function signTokens(userId: string, role: String) {
     const payload = { userId, role }
 
@@ -108,9 +111,10 @@ function signTokens(userId: string, role: String) {
     return { accessToken, refreshToken}
 }  
 
-//Encrypt & decrypt mnemonic key & passwords
+//Encrypt & decrypt mnemonic key & passwords for custodial wallet signing by the service
 const CURRENT_KEY_VERSION = process.env.WALLET_ENCRYPTION_KEY_VERSION || "v1";
 
+//if key missing flag
 function resolveEncryptionKey(version: string): Buffer {
     const envVar = version === "v1" ? "WALLET_ENCRYPTION_KEY" : `WALLET_ENCRYPTION_KEY_${version.toUpperCase()}`;
     const hex = process.env[envVar];
@@ -118,6 +122,7 @@ function resolveEncryptionKey(version: string): Buffer {
     return Buffer.from(hex, "hex");
 }
 
+//encypt private key using a cryptographic cipher 
 export function encryptPrivateKey(secretKey: string) {
     const version = CURRENT_KEY_VERSION;
     const key = resolveEncryptionKey(version);
@@ -128,6 +133,8 @@ export function encryptPrivateKey(secretKey: string) {
     return `${version}:${iv.toString("hex")}:${encrypted.toString("hex")}:${authTag.toString("hex")}`;
 }
 
+//decrypt key before signing or export, two encryption patterns may exist ensuring the handler 
+// can decipher across patterns using cbc gcm if necessary
 export function decryptPrivateKey(encryptedKey: string) {
     const parts = encryptedKey.split(":");
 
@@ -161,6 +168,7 @@ export function decryptPrivateKey(encryptedKey: string) {
     throw new Error("Unrecognized encrypted key format");
 }
 
+//Provides mnemonic secrets for user exports, not really relevant in this environment since I chose a custodial setup
 export async function exportWalletSecret(userId: string): Promise<{ secret: string; format: "mnemonic" | "legacy_key" }> {
     const wallet = await WalletModel
         .findOne({

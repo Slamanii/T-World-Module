@@ -5,6 +5,7 @@ import { getAIProvider } from './provider'
 
 export const TokenRate = 4
 
+//Simulating timeouts to test error handling for the prompt machine
 async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
     let timer: NodeJS.Timeout;
     const timeout = new Promise<never>((_, reject) => {
@@ -18,7 +19,7 @@ async function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
 }
 
 
-
+//take the prompt, handle whitespaces, create content
 export async function prompt(userId: string, content: String) {
 
 
@@ -48,11 +49,13 @@ export async function prompt(userId: string, content: String) {
     return content_item
 }
 
+//an Indexer, important for mongoose querying
 async function getContentById(userId: string, contentId: string) {
     return ContentItemModel.findOne({ _id: contentId, createdBy: userId })      
     
 }
 
+//Save, run & summarize, call token generator, return output
 export async function summariseContent(contentId: string, userId: string, opts: { tone?: string; length?: string } = {}) {
 
      const user = await UserModel.findById(userId)

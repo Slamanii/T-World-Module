@@ -1,6 +1,6 @@
 import { MockAiProvider, AiProvider } from './mockAiProvider';
-import { config } from '../config/config';
 
+//call the provider, an updated version could then append an actual model allowing choiced provider outputs
 export function getAIProvider(): AiProvider {
 return new MockAiProvider();
 }

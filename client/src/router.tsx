@@ -3,6 +3,7 @@ import { PromptScreen } from "./components/PromptScreen";
 
 import NotFound from "./pages/NotFound";
 
+//default to prompt
 const Router = () => {
   return (
     <Routes>

@@ -10,7 +10,7 @@ import type { User } from "./types";
 
 export type AuthUser = Pick<User, "_id" | "email" | "role" | "tokenBalance" | "avatar">;
 
-
+//The shell provides a clickable component for avatar updates, tab switching, login & logout
 function Shell() {
     const { isLoggedIn, user, balance, requireAuth, openAuthModal, logout } = useAuth();
     const [tab, setTab] = useState<"prompt" | "wallet">("prompt");

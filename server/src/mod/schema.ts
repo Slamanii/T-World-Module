@@ -1,5 +1,6 @@
 import mongoose, { Schema, InferSchemaType } from 'mongoose';
 
+//Mongoose's type structure for ensuring deterministic writes for the db
 const contentItemSchema = new Schema({
     title: { type: String, required: true },
     body: { type: String, required: true },

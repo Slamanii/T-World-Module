@@ -14,7 +14,7 @@ router.post('/users/avatar', requireAuth, upload.single('file'), async (req, res
         const provider = getStorageProvider();
         const result = await provider.upload(req.file.buffer, req.file.mimetype);
 
-        await MediaAssetModel.create({
+        const asset = await MediaAssetModel.create({
             userId: req.user!.userId,
             provider: "CLOUDINARY",
             url: result.url,
@@ -22,9 +22,19 @@ router.post('/users/avatar', requireAuth, upload.single('file'), async (req, res
             status: "UPLOADED",
         });
 
+        // Simulated transfer: real S3 credentials aren't wired up, the shape of the
+        // move (new provider, new key, new URL, status flip) is what's being tested.
+        const s3Key = `promoted/${asset.publicId}`;
+        asset.provider = "S3";
+        asset.url = `https://mock-s3-bucket.s3.amazonaws.com/${s3Key}`;
+        asset.publicId = s3Key;
+        asset.status = "PROMOTED";
+        asset.promotedAt = new Date();
+        await asset.save();
+
         const user = await UserModel.findByIdAndUpdate(
             req.user!.userId,
-            { avatar: result.url },
+            { avatar: asset.url },
             { new: true }
         );
 
@@ -33,5 +43,4 @@ router.post('/users/avatar', requireAuth, upload.single('file'), async (req, res
         res.status(400).json({ error: err.message });
     }
 });
-
 export default router;

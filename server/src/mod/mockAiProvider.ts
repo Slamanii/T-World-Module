@@ -18,7 +18,7 @@ const MAX_MS = 2000;
 const FAILURE_RATE = 0.05; //simulate failure instances for the service
 const TIMEOUT_RATE = 0.05; //simulate timeouts
 
-
+//randomizer for prompt reponse
 function randomDelay(min: number, max: number) {
     return Math.floor(Math.random() * (max - min + 1)) + min
 }
@@ -27,6 +27,7 @@ function sleep(ms: number) {
     return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+//For summarizing prompt, retreiving output & program latency
 export class MockAiProvider implements AiProvider {
     async summarize(text: string, opts: SummarizeOptions): Promise<SummarizeResult> {
 

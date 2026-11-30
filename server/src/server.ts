@@ -13,6 +13,8 @@ import usersRoutes from './routes/users.routes';
 
 
 const app: Express = express();
+
+//I didnt end up wiring the rate limiter, but it is needed to prevent token reward spam attacks
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000, // 15 minutes
     max: 100 // limit each IP to 100 requests per windowMs
@@ -28,7 +30,6 @@ app.use((req, _res, next) => {
     next(); 
 })
 
-const router = express.Router();
 
 app.use('/auth', authRoutes);
 app.use('/', contentRoutes);

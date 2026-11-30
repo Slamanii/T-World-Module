@@ -5,7 +5,7 @@ import bs58 from "bs58"
 import { derivePath } from "ed25519-hd-key";
 import crypto from "crypto"
 
-
+///SOLANA
 const SOLANA_BIP44 = "m/44'/501'/0'/0'"
 
 export const SALT_ROUNDS = 12

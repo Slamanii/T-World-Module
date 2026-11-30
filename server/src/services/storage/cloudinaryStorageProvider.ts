@@ -8,6 +8,7 @@ cloudinary.config({
     api_secret: config.CLOUDINARY_API_SECRET,
 });
 
+//cloud storage provider, copied from their sdk
 export class CloudinaryStorageProvider implements StorageProvider {
     upload(buffer: Buffer, mimetype: string): Promise<{ url: string; publicId: string }> {
         return new Promise((resolve, reject) => {

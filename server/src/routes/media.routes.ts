@@ -26,6 +26,7 @@ router.post('/media/upload', requireAuth, upload.single('file'), async (req, res
     }
 });
 
+//Killed this while trying to merge the upload api mechanism into the avatar upload flow as a 2 step procedure
 router.post('/media/:id/promote', requireAuth, async (req, res) => {
     try {
         const asset = await MediaAssetModel.findOne({ _id: req.params.id, userId: req.user!.userId });
